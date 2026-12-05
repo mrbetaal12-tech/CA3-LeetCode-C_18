@@ -1,5 +1,5 @@
 #include<stdio.h>
-
+#include<stdlib.h>
 double* convertTemperature(double celsius , int* returnSize){
     double* ans = (double*)malloc(2 * sizeof(double));
     if(ans==NULL){
