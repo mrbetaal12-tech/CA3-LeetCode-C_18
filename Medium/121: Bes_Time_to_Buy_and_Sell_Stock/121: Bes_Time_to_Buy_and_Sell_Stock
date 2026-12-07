@@ -1,0 +1,29 @@
+#include <stdio.h>
+
+int maxProfit(int* prices, int pricesSize) {
+    if (prices == NULL || pricesSize <= 1) {
+        return 0;
+    }
+
+    int minPrice = prices[0];
+    int maxProfitVal = 0;
+
+    for (int i = 1; i < pricesSize; i++) {
+        if (prices[i] < minPrice) {
+            minPrice = prices[i];
+        } else {
+            int profit = prices[i] - minPrice;
+            if (profit > maxProfitVal) {
+                maxProfitVal = profit;
+            }
+        }
+    }
+
+    return maxProfitVal;
+}
+
+int main(void) {
+    int prices[] = {7, 1, 5, 3, 6, 4};
+    printf("%d\n", maxProfit(prices, 6));
+    return 0;
+}
