@@ -1,0 +1,43 @@
+#include <stdio.h>
+#include <stdlib.h>
+
+/* Constraints specify nums[i] is in [0, 100]. */
+int* smallerNumbersThanCurrent(int* nums, int numsSize, int* returnSize) {
+    int freq[101] = {0};
+    for (int i = 0; i < numsSize; i++) {
+        freq[nums[i]]++;
+    }
+
+    /* Prefix count: smallerCount[v] = number of elements strictly less than v. */
+    int smallerCount[101] = {0};
+    for (int v = 1; v <= 100; v++) {
+        smallerCount[v] = smallerCount[v - 1] + freq[v - 1];
+    }
+
+    int* ans = (int*)malloc((size_t)numsSize * sizeof(int));
+    if (ans == NULL) {
+        *returnSize = 0;
+        return NULL;
+    }
+
+    for (int i = 0; i < numsSize; i++) {
+        ans[i] = smallerCount[nums[i]];
+    }
+
+    *returnSize = numsSize;
+    return ans;
+}
+
+int main(void) {
+    int nums[] = {8, 1, 2, 2, 3};
+    int size = 0;
+    int* res = smallerNumbersThanCurrent(nums, 5, &size);
+    if (res != NULL) {
+        for (int i = 0; i < size; i++) {
+            printf("%d ", res[i]);
+        }
+        printf("\n");
+        free(res);
+    }
+    return 0;
+}
