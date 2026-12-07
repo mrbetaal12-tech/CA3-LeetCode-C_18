@@ -1,6 +1,5 @@
 #include <stdio.h>
 
-/* Constraints specify nums[i] is in [1, 100]. */
 int numIdenticalPairs(int* nums, int numsSize) {
     int count[101] = {0};
     int goodPairs = 0;
