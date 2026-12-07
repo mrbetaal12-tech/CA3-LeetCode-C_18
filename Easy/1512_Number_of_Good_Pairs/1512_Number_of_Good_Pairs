@@ -1,0 +1,21 @@
+#include <stdio.h>
+
+/* Constraints specify nums[i] is in [1, 100]. */
+int numIdenticalPairs(int* nums, int numsSize) {
+    int count[101] = {0};
+    int goodPairs = 0;
+
+    for (int i = 0; i < numsSize; i++) {
+        int val = nums[i];
+        goodPairs += count[val];
+        count[val]++;
+    }
+
+    return goodPairs;
+}
+
+int main(void) {
+    int nums[] = {1, 2, 3, 1, 1, 3};
+    printf("%d\n", numIdenticalPairs(nums, 6));
+    return 0;
+}
